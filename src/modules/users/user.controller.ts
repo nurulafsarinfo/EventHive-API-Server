@@ -26,6 +26,30 @@ const create_user = async (req: Request, res: Response) => {
 }
 
 
+
+
+const login_user = async (req: Request, res: Response) => {
+    try {
+        const result = await user_service.login_user_into_db(req.body);
+        
+        send_response(res, {
+            success: true,
+            status: 200,
+            message: "Login successful",
+            data: result
+        })
+        
+    } catch (error: any) {
+        send_response(res, {
+            success: false,
+            status: 500,
+            message: error.message
+        })
+    }
+}
+
+
 export const user_controller = {
     create_user,
+    login_user,
 }
