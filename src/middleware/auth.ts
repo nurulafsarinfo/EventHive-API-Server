@@ -11,22 +11,16 @@ const auth = (...roles: roles[] ) => {
       try {
             
         const auth_header = req.headers.authorization;
+        console.log("auth he - ", auth_header)
             
         if(!auth_header) {
             throw new App_error(401, "You are not authorized.");
         }
 
-        let token;
-
-        if(auth_header.startsWith("Bearer ")) {
-            console.log("beriar ache")
-            token = auth_header.split(" ")[1];
-        } else {
-            token = auth_header
-        }
-        
+        const token = auth_header.startsWith("Bearer ") ? auth_header.split(" ")[1] : auth_header
         
         const decode = jwt.verify(token as string, config.jwt_secrete) as JwtPayload;
+console.log("decode ", decode);
 
         const user = await pool.query(`
             SELECT * FROM users WHERE id=$1

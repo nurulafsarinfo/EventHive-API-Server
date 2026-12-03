@@ -31,6 +31,19 @@ const find_user_by_email = async (email: string) => {
 }
 
 
+
+
+const find_user_by_id = async (id: number) => {
+    const result = await pool.query(`
+        SELECT * FROM users WHERE id=$1
+    `, [id])
+
+    return result.rows[0] || null;
+}
+
+
+
+
 const login_user = async (payload: LUser) => {
     const {email, password} = payload;
 
@@ -66,6 +79,7 @@ const login_user = async (payload: LUser) => {
 export const user_repository = {
     create_user,
     find_user_by_email,
+    find_user_by_id,
     login_user,
 
 }

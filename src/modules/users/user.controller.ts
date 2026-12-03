@@ -26,8 +26,6 @@ const create_user = async (req: Request, res: Response) => {
 }
 
 
-
-
 const login_user = async (req: Request, res: Response) => {
     try {
         const result = await user_service.login_user_into_db(req.body);

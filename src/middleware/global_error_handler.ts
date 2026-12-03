@@ -3,6 +3,9 @@ import App_error from "../error/app_error";
 import send_response from "../utils/sendResponse";
 
 const global_error_handler = (err: any, req: Request, res: Response, next: NextFunction) => {
+
+    console.log("global error", err)
+    
     let status_code = 500;
     let message = "Internal Server Error from global err handler";
 

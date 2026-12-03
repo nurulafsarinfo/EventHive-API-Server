@@ -1,18 +1,18 @@
 import express, { type Application, type Request, type Response } from "express";
-import { initDB } from "./config/db";
 import send_response from "./utils/sendResponse";
 import global_error_handler from "./middleware/global_error_handler"
 import App_error from "./error/app_error";
 import { user_route } from "./modules/users/user.route";
-import { create_user_validation } from "./modules/users/user.validation";
+import { events_route } from "./modules/events/event.route";
 
 
 const app: Application = express();
 
 app.use(express.json());
 
-
+ 
 app.use("/api/v1/auth", user_route)
+app.use("/api/v1/events", events_route)
 
 
 app.get("/",  (req: Request, res: Response) => {
