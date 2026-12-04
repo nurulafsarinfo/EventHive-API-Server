@@ -28,11 +28,19 @@ const get_all_events_fromdb = async (search?: string) => {
 }
 
 
+const get_single_event_fromdb = async (event_id: number) => {
+    const result = await event_repository.get_event(event_id);
+
+    return result;
+}
+
+
 
 
 
 export const event_service = {
     create_event_into_db,
     get_all_events_fromdb,
+    get_single_event_fromdb,
 
 }

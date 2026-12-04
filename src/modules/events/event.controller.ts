@@ -2,6 +2,7 @@
 import type {NextFunction, Request, Response} from "express"
 import send_response from "../../utils/sendResponse";
 import { event_service } from "./event.service";
+import App_error from "../../error/app_error";
 
 
 const create_event = async (req: Request, res: Response, next: NextFunction) => {
@@ -47,8 +48,32 @@ const get_all_events = async (req: Request, res: Response, next: NextFunction) =
 }
 
 
+const get_single_event = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const event_id = Number(req.params.id);
+
+        if(!Number.isInteger(event_id) || event_id <= 0) {
+            throw new App_error(400, "Invalid event id")
+        }
+
+        const event = await event_service.get_single_event_fromdb(event_id)
+
+        send_response(res, {
+            status: 200,
+            success: true,
+            message: "Event retrieved successfully",
+            data: event
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
+
 export const event_controller = {
     create_event,
     get_all_events,
+    get_single_event,
+
 
 }

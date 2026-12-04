@@ -1,4 +1,5 @@
 import { pool } from "../../config/db";
+import App_error from "../../error/app_error";
 import type { Organizer_id } from "../../utils/types";
 import type { TCreateEvent } from "./event.validation";
 
@@ -59,7 +60,47 @@ const get_all_events = async (search?: string) => {
     return result.rows;
 }
 
+
+const get_event = async (event_id: number) => {
+    // const event = await pool.query(`
+    //     SELECT * FROM events WHERE id=$1
+    // `, [event_id])
+
+    const result = await pool.query(`
+        SELECT e.*, 
+            json_build_object(
+                'id', u.id,
+                'name', u.name,
+                'email', u.email
+            ) AS organizer
+            FROM events AS e
+            JOIN users AS u
+                ON e.organizer_id = u.id
+            WHERE e.id = $1
+    `, [event_id])
+
+    if(result.rows.length === 0){
+        throw new App_error(404, "Event not found")
+    }
+
+
+    // const created_user_id = event.rows[0].organizer_id;
+
+    // const created_user = await pool.query(`
+    //     SELECT * FROM users WHERE id=$1
+    // `, [created_user_id])
+
+    // const result = {
+    //     "event": event.rows[0],
+    //     "organizer" : created_user.rows[0],
+    // }
+
+    return result.rows[0];
+}
+
 export const event_repository = {
   create_event,
   get_all_events,
+  get_event,
+
 };
