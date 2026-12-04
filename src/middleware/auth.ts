@@ -20,7 +20,6 @@ const auth = (...roles: roles[] ) => {
         const token = auth_header.startsWith("Bearer ") ? auth_header.split(" ")[1] : auth_header
         
         const decode = jwt.verify(token as string, config.jwt_secrete) as JwtPayload;
-console.log("decode ", decode);
 
         const user = await pool.query(`
             SELECT * FROM users WHERE id=$1

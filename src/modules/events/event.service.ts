@@ -8,13 +8,10 @@ const create_event_into_db = async (payload: TCreateEvent, organizer_id: Organiz
 
     const user = await user_repository.find_user_by_id(organizer_id);
 
-    console.log("user is found by organizer id");
     
     if(!user) {
-        console.log("!user from event.service")
         throw new App_error(404, "You are not eligible for creating event")
     }
-    console.log("you are user of as a organizer");
 
     const result = await event_repository.create_event(payload, organizer_id);
 
@@ -22,6 +19,20 @@ const create_event_into_db = async (payload: TCreateEvent, organizer_id: Organiz
 
 }
 
+
+
+const get_all_events_fromdb = async (search?: string) => {
+    const events = await event_repository.get_all_events(search);
+
+    return events;
+}
+
+
+
+
+
 export const event_service = {
     create_event_into_db,
+    get_all_events_fromdb,
+
 }
