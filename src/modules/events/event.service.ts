@@ -37,10 +37,47 @@ const get_single_event_fromdb = async (event_id: number) => {
 
 
 
+const update_event_into_db = async (payload: any, event_id: number, user_id: number) => {
+
+        const event = await event_service.get_single_event_fromdb(event_id);
+        
+        if(!event ){  
+            throw new App_error(404, "This event not found")
+        }
+
+        if(event.organizer_id !== user_id) {
+            throw new App_error(403, "You are not the owner this event" )
+        }
+    
+        // title, description, category, date, location, total_seats, price
+
+        const allowed_fileds = [
+            "title", "description", "category", "date", "location", "total_seats", "price"
+        ];
+
+        const requested_fields = Object.keys(payload);
+
+        const invalid_fields = requested_fields.filter(fileds => !allowed_fileds.includes(fileds));
+
+        if(invalid_fields.length > 0) {
+            throw new App_error(400, "Invalid update fields")
+        }
+
+        if(payload.total_seats !== undefined) {
+            
+        }
+
+
+}
+
+
+
+
 
 export const event_service = {
     create_event_into_db,
     get_all_events_fromdb,
     get_single_event_fromdb,
+    update_event_into_db,
 
 }

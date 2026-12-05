@@ -70,10 +70,41 @@ const get_single_event = async (req: Request, res: Response, next: NextFunction)
 }
 
 
+
+const event_update = async (req: Request, res: Response, next: NextFunction) => {
+    try{
+        const event_id = Number(req.params.id);
+        const user_id = req.user.id;
+        const new_data = req.body;
+        
+        if(!Number.isInteger(event_id) || event_id <= 0) {
+            throw new App_error(400, "Invalid event id");
+        }
+
+        if(!new_data || Object.keys(new_data).length === 0) {
+            throw new App_error(400, "Empty body!")
+        }
+
+        const result = await event_service.update_event_into_db(req.body, event_id, user_id);
+
+        send_response(res, {
+            status: 200,
+            success: true,
+            message: "Event updated successfully",
+            data: result
+        })
+
+    } catch (error) {
+        next(error);
+    }
+}
+
+
 export const event_controller = {
     create_event,
     get_all_events,
     get_single_event,
+    event_update,
 
 
 }
