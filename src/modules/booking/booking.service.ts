@@ -58,6 +58,15 @@ const create_booking_intodb = async (payload: t_booking, user_id: number) => {
 
 }
 
+
+
+const get_confirm_booking_count = async (event_id: number) => {
+    const booked_tickets = bookings_repository.get_confirm_booking_count(event_id)
+
+    return booked_tickets;
+}
+
 export const bookings_service = {
     create_booking_intodb,
+    get_confirm_booking_count,
 }

@@ -75,7 +75,12 @@ const event_update = async (req: Request, res: Response, next: NextFunction) => 
     try{
         const event_id = Number(req.params.id);
         const user_id = req.user.id;
+
+        console.log("user id", user_id)
+        
         const new_data = req.body;
+
+        console.log("event id", event_id);
         
         if(!Number.isInteger(event_id) || event_id <= 0) {
             throw new App_error(400, "Invalid event id");

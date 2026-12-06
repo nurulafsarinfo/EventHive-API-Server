@@ -16,6 +16,24 @@ const create_booking = async (payload: any, client: PoolClient) => {
     return result.rows[0]
 }
 
+
+const get_confirm_booking_count = async (event_id: number) => {
+    const result = await pool.query(
+        `
+        SELECT COALESCE(SUM(tickets_booked), 0) AS booked_tickets
+        FROM bookings
+        WHERE event_id = $1
+        AND status = 'confirmed'
+        `,
+        [event_id]
+    );
+
+    return result.rows[0].booked_tickets
+}
+
+
 export const bookings_repository = {
     create_booking,
+    get_confirm_booking_count,
+
 }

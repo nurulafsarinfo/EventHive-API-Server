@@ -3,6 +3,7 @@ import { pool } from "../../config/db";
 import App_error from "../../error/app_error";
 import type { Organizer_id } from "../../utils/types";
 import type { TCreateEvent } from "./event.validation";
+import { object } from "zod";
 
 const create_event = async (
   payload: TCreateEvent,
@@ -120,10 +121,31 @@ const update_event_seats = async (event_id: number, available_seats: number, cli
     return result.rows[0];
 }
 
+
+
+const update_event = async (event_id: number, payload: Record<string, unknown>) => {
+    const fields = Object.keys(payload);
+    const values = Object.values(payload);
+
+    const set_query = fields.map((field, index) => `${field} = $${index + 1}`).join(", ");
+
+    const result = await pool.query(`
+        UPDATE events SET ${set_query},
+            updated_at = NOW()
+        WHERE id = $${fields.length + 1}
+        RETURNING *
+    `, [...values, event_id]);
+
+    return result.rows[0];
+}
+
+
+
 export const event_repository = {
   create_event,
   get_all_events,
   get_event,
   get_event_for_booking,
   update_event_seats,
+  update_event,
 };

@@ -1,5 +1,7 @@
 import App_error from "../../error/app_error";
 import type { Organizer_id } from "../../utils/types";
+import { bookings_controller } from "../booking/booking.controller";
+import { bookings_service } from "../booking/booking.service";
 import { user_repository } from "../users/user.repository";
 import { event_repository } from './event.repository';
 import type { TCreateEvent } from "./event.validation";
@@ -40,6 +42,7 @@ const get_single_event_fromdb = async (event_id: number) => {
 const update_event_into_db = async (payload: any, event_id: number, user_id: number) => {
 
         const event = await event_service.get_single_event_fromdb(event_id);
+        console.log("this evet is ", event);
         
         if(!event ){  
             throw new App_error(404, "This event not found")
@@ -57,19 +60,42 @@ const update_event_into_db = async (payload: any, event_id: number, user_id: num
 
         const requested_fields = Object.keys(payload);
 
+        if(requested_fields.length === 0) {
+            throw new App_error(400, "Please provide at least one field to update");
+        }
+
+
         const invalid_fields = requested_fields.filter(fileds => !allowed_fileds.includes(fileds));
 
         if(invalid_fields.length > 0) {
             throw new App_error(400, "Invalid update fields")
         }
 
+        const update_payload = {...payload};
+
         if(payload.total_seats !== undefined) {
+            const booked_tickets = await bookings_service.get_confirm_booking_count(event_id);
+            const new_total_seats = Number(payload.total_seats);
+
+            if(!Number.isInteger(new_total_seats) || new_total_seats <= 0) {
+                throw new App_error(400, "Total seats must be a positive integer")
+            };
             
+            
+            if( new_total_seats < booked_tickets ) {
+                throw new App_error(400, "Total seats can't be less then already booked tickets")
+            }
+
+            const available_seats = new_total_seats - booked_tickets;
+
+            update_payload.available_seats = available_seats;
+
         }
 
+        const update_event = await event_repository.update_event(event_id, update_payload)
 
+        return update_event;
 }
-
 
 
 

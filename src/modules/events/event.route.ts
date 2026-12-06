@@ -9,6 +9,6 @@ const router = Router();
 router.post("/", auth('organizer'), validate_request(create_event_validation),  event_controller.create_event );
 router.get("/", event_controller.get_all_events );
 router.get("/:id", event_controller.get_single_event );
-router.patch("/:id", event_controller.event_update );
+router.patch("/:id", auth('attendee', 'organizer'), event_controller.event_update );
 
 export const events_route = router;
