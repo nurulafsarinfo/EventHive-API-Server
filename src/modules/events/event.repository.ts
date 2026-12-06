@@ -1,3 +1,4 @@
+import type { PoolClient } from "pg";
 import { pool } from "../../config/db";
 import App_error from "../../error/app_error";
 import type { Organizer_id } from "../../utils/types";
@@ -98,9 +99,31 @@ const get_event = async (event_id: number) => {
     return result.rows[0];
 }
 
+
+const get_event_for_booking = async (event_id: number, client: PoolClient) => {
+    const result = await client.query(`
+        SELECT * FROM events WHERE id=$1  FOR UPDATE
+    `, [event_id]);
+
+    return result.rows[0];
+}
+
+const update_event_seats = async (event_id: number, available_seats: number, client: PoolClient ) => {
+    const result = await client.query(`
+        UPDATE events
+        SET available_seats = $1,
+        updated_at = Now()
+        WHERE id = $2
+        RETURNING *
+    `, [available_seats, event_id]);
+
+    return result.rows[0];
+}
+
 export const event_repository = {
   create_event,
   get_all_events,
   get_event,
-
+  get_event_for_booking,
+  update_event_seats,
 };
