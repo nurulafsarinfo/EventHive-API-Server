@@ -77,7 +77,7 @@ const event_update = async (req: Request, res: Response, next: NextFunction) => 
         const user_id = req.user.id;
 
         console.log("user id", user_id)
-        
+
         const new_data = req.body;
 
         console.log("event id", event_id);
@@ -105,11 +105,35 @@ const event_update = async (req: Request, res: Response, next: NextFunction) => 
 }
 
 
+
+const delete_event = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const user_id = req.user.id;
+        const event_id = Number(req.params.id);
+
+        if (!Number.isInteger(event_id) || event_id <= 0) {
+            throw new App_error(400, "Invalid event ID");
+        }
+
+        await event_service.delete_event_fromdb(user_id, event_id);
+
+        send_response(res, {
+            status: 200,
+            success: true,
+            message: "Event deleted successfully",
+            data: null
+        })
+        
+    } catch (error) {
+        next(error)
+    }
+}
+
+
 export const event_controller = {
     create_event,
     get_all_events,
     get_single_event,
     event_update,
-
-
+    delete_event
 }

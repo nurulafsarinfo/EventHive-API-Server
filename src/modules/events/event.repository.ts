@@ -139,6 +139,14 @@ const update_event = async (event_id: number, payload: Record<string, unknown>) 
     return result.rows[0];
 }
 
+const delete_event = async (event_id: number) => {
+    const result = await pool.query(`
+        DELETE FROM events WHERE id = $1 RETURNING *
+    `, [event_id]);
+
+    return result.oid;
+}
+
 
 
 export const event_repository = {
@@ -148,4 +156,5 @@ export const event_repository = {
   get_event_for_booking,
   update_event_seats,
   update_event,
+  delete_event
 };

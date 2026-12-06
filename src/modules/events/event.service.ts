@@ -43,7 +43,7 @@ const update_event_into_db = async (payload: any, event_id: number, user_id: num
 
         const event = await event_service.get_single_event_fromdb(event_id);
         console.log("this evet is ", event);
-        
+
         if(!event ){  
             throw new App_error(404, "This event not found")
         }
@@ -98,6 +98,30 @@ const update_event_into_db = async (payload: any, event_id: number, user_id: num
 }
 
 
+const delete_event_fromdb = async (user_id: number , event_id: number) => {
+    
+    const event = await get_single_event_fromdb(event_id);
+
+    if (!event) {
+        throw new App_error(404, "Event not found")
+    }
+
+    if(event.organizer_id !== user_id) {
+        throw new App_error(403, "You are not the owner this event")
+    }
+
+    const confirmed_bookings = await bookings_service.get_confirm_booking_count(event_id);
+
+    if(confirmed_bookings > 0) {
+        throw new App_error(400, "Event has confirmed bookings")
+    }
+
+    const result = await event_repository.delete_event(event_id);
+
+    return result;
+}
+
+
 
 
 export const event_service = {
@@ -105,5 +129,5 @@ export const event_service = {
     get_all_events_fromdb,
     get_single_event_fromdb,
     update_event_into_db,
-
+    delete_event_fromdb
 }
