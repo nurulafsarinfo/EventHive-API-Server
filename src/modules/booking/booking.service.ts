@@ -76,8 +76,33 @@ const get_all_bookings = async (user_id: number) => {
 
 
 const cancel_booking_fromdb = async (user_id: number, booking_id: number) => {
+    const booking = await bookings_repository.get_booking_by_id(booking_id);
 
-    // const booked_event = await event_repository
+    if(!booking) {
+        throw new App_error(404, "Booking not found");
+    }
+
+    if(user_id !== booking.attendee_id) {
+        throw new App_error(403, "Booking belongs to another user")
+    }
+
+    if(booking.status === "cancelled"){
+        throw new App_error(409, "Booking already cancelled");
+    }
+
+    const event = await event_repository.get_event(booking.event_id);
+
+    if(!event) {
+        throw new App_error(404, "Event not found into booking")
+    }
+
+    if(new Date(event.date).getTime() <= Date.now() ) {
+        throw new App_error(400, "Event already started. Can't cancel");
+    }
+
+    const result = await bookings_repository.cancel_booking(booking_id);
+
+    return result
 }
 
 export const bookings_service = {

@@ -99,8 +99,52 @@ const get_bookings = async (user_id: number) => {
 }
 
 
+const get_booking_by_id = async (booking_id: number) => {
+    const booking = await pool.query(`
+        SELECT * FROM bookings WHERE id = $1
+    `, [booking_id]);
+
+    return booking.rows[0];
+}
+
+const cancel_booking = async (booking_id: number) => {
+    const booking = await get_booking_by_id(booking_id);
+
+    if(!booking) {
+        throw new App_error(404, "Booking not found")
+    }
+
+    const cancelled_booking_result = await pool.query(`
+        UPDATE bookings
+        SET status = $1,
+            updated_at = NOW()
+        WHERE id = $2 RETURNING *
+    `, ["cancelled", booking_id]);
+
+    if(cancelled_booking_result.rowCount === 0) {
+        throw new App_error(404, "Booking not found");
+    }
+
+    const booked_seats = booking.tickets_booked;
+    const event_id = booking.event_id
+
+    await pool.query(`
+        UPDATE events 
+        SET 
+            available_seats = available_seats + $1,
+            updated_at = NOW()
+        WHERE id = $2
+    `, [booked_seats, event_id]);
+
+
+    return cancelled_booking_result.rows[0]
+}
+
+
 export const bookings_repository = {
     create_booking,
     get_confirm_booking_count,
     get_bookings,
+    get_booking_by_id,
+    cancel_booking,
 }

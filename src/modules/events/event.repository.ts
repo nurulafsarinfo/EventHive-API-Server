@@ -85,18 +85,6 @@ const get_event = async (event_id: number) => {
         throw new App_error(404, "Event not found")
     }
 
-
-    // const created_user_id = event.rows[0].organizer_id;
-
-    // const created_user = await pool.query(`
-    //     SELECT * FROM users WHERE id=$1
-    // `, [created_user_id])
-
-    // const result = {
-    //     "event": event.rows[0],
-    //     "organizer" : created_user.rows[0],
-    // }
-
     return result.rows[0];
 }
 
