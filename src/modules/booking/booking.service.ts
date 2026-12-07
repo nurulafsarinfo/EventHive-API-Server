@@ -66,7 +66,23 @@ const get_confirm_booking_count = async (event_id: number) => {
     return booked_tickets;
 }
 
+
+const get_all_bookings = async (user_id: number) => {
+    const bookings = await bookings_repository.get_bookings(user_id);
+
+    return bookings;
+}
+
+
+
+const cancel_booking_fromdb = async (user_id: number, booking_id: number) => {
+
+    // const booked_event = await event_repository
+}
+
 export const bookings_service = {
     create_booking_intodb,
     get_confirm_booking_count,
+    get_all_bookings,
+    cancel_booking_fromdb
 }
