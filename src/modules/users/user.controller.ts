@@ -7,8 +7,6 @@ const create_user = async (req: Request, res: Response) => {
     try{
         const result = await user_service.create_user_into_db(req.body);
 
-        console.log("controller result", result)
-
         send_response(res, {
             status: 201,
             success: true,

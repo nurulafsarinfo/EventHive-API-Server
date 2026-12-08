@@ -11,7 +11,6 @@ const auth = (...roles: roles[] ) => {
       try {
             
         const auth_header = req.headers.authorization;
-        console.log("auth he - ", auth_header)
             
         if(!auth_header) {
             throw new App_error(401, "You are not authorized.");

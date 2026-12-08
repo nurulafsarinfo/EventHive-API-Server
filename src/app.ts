@@ -18,7 +18,6 @@ app.use("/api/v1/bookings", bookings_router)
 
 
 app.get("/",  (req: Request, res: Response) => {
-    console.log("This is root route.");
 
     send_response(res, {
         status: 200,

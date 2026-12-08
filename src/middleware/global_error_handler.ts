@@ -5,8 +5,6 @@ import jwt from "jsonwebtoken";
 
 const global_error_handler = (err: any, req: Request, res: Response, next: NextFunction) => {
 
-    console.log("global error", err)
-
     let status_code = 500;
     let message = "Internal Server Error from global err handler";
 

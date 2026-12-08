@@ -42,7 +42,6 @@ const get_single_event_fromdb = async (event_id: number) => {
 const update_event_into_db = async (payload: any, event_id: number, user_id: number) => {
 
         const event = await event_service.get_single_event_fromdb(event_id);
-        console.log("this evet is ", event);
 
         if(!event ){  
             throw new App_error(404, "This event not found")
