@@ -28,6 +28,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
-    "cross-env": "^10.1.0"
+    "cross-env": "^10.1.0",
+    "tsup": "^9.0.0"
   }
 }
