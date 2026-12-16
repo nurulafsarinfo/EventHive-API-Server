@@ -90,25 +90,13 @@ EventHive/
 
 ## Live Deployment
 
-**Live API URL:** `ADD_YOUR_DEPLOYED_API_URL_HERE`
+**Live API URL:** `https://event-hive-server-wheat.vercel.app`
 
-Example base URL format:
 
-```text
-https://your-deployed-app.example.com
-```
-
-API base path:
-
-```text
-/api/v1
-```
-
-Replace the placeholder above with your actual deployment URL before submitting.
 
 ## Technical Interview Video
 
-**Interview video:** `ADD_YOUR_PUBLIC_INTERVIEW_VIDEO_LINK_HERE`
+**Interview video:** `https://drive.google.com/drive/folders/1g7oehVxlG4ngLkxSSzTVNaUQ0BT4qZyr?usp=sharing`
 
 Upload your recording to Google Drive with “Anyone with the link” access or to YouTube as an Unlisted video. Replace the placeholder with the accessible video URL.
 
@@ -126,11 +114,9 @@ Install the following:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_PROJECT_DIRECTORY
+git clone `https://github.com/nurulafsarinfo/EventHive-API-Server`
 ```
 
-Replace the repository URL and directory name with your actual project values.
 
 ### 2. Install dependencies
 
@@ -635,13 +621,4 @@ The assignment asks you to select **any two** topics and explain them in your in
 4. PostgreSQL connection pooling with `pg.Pool`
 5. Centralized error handling with Express error middleware
 
-Follow the assignment's recording requirements and add the public video link near the top of this README.
 
-## Submission Checklist
-
-- [ ] Add the actual live deployment URL.
-- [ ] Add the public interview video URL.
-- [ ] Add and commit `.env.example` with placeholder values only.
-- [ ] Confirm `.env` is excluded from Git.
-- [ ] Confirm all 10 endpoint paths, methods, access rules, request keys, and response structures match the assignment.
-- [ ] Confirm deployed API is reachable and database connection works.
