@@ -90,15 +90,14 @@ EventHive/
 
 ## Live Deployment
 
-[**Live API URL:**] (`https://event-hive-server-wheat.vercel.app`)
+[**Live API URL:**](https://event-hive-server-wheat.vercel.app)
 
 
 
 ## Technical Interview Video
 
-[**Interview video:**] (`https://drive.google.com/drive/folders/1g7oehVxlG4ngLkxSSzTVNaUQ0BT4qZyr?usp=sharing`)
+[**Interview video:**](https://drive.google.com/drive/folders/1g7oehVxlG4ngLkxSSzTVNaUQ0BT4qZyr?usp=sharing)
 
-Upload your recording to Google Drive with “Anyone with the link” access or to YouTube as an Unlisted video. Replace the placeholder with the accessible video URL.
 
 ## Installation & Setup
 
